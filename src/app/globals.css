@@ -11,6 +11,8 @@
 html {
   scroll-behavior: smooth !important;
   scroll-padding-top: 100px;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 /* Custom Scrollbar */
@@ -33,6 +35,7 @@ html {
 
 body {
   min-height: 100vh;
+  width: 100%;
   background-color: var(--background);
   color: var(--foreground);
   overflow-x: hidden;

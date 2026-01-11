@@ -97,7 +97,7 @@ const Hero: React.FC = () => {
         {/* Heading */}
         <h1
           ref={titleRef}
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tighter text-surface-50 mb-8 leading-[0.9]"
+          className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tighter text-surface-50 mb-8 leading-[0.9]"
         >
           Build The <br />
           <span className="text-brand-500">Impossible.</span>

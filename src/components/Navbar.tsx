@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { AnimatePresence, motion } from "framer-motion";
 
 const navItems = [
   { label: "ABOUT US", path: "/#About" },
@@ -154,44 +155,58 @@ export default function Navbar() {
         </nav>
       </div>
 
-      {/* Mobile Menu Overlay - Plain React Transition/Conditional for simplicity + performance */}
-      {isMenuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setIsMenuOpen(false)}
-          />
+      {/* Mobile Menu Overlay - Framer Motion Animations */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 md:hidden"
+          >
+            {/* Backdrop */}
+            <div
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setIsMenuOpen(false)}
+            />
 
-          {/* Drawer */}
-          <div className="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-surface-950 border-l border-surface-800 p-8 pt-24 shadow-2xl">
-            <div className="absolute top-0 left-0 w-full h-[1px] bg-surface-800"></div>
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.3 }}
+              className="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-surface-950 border-l border-surface-800 p-8 pt-24 shadow-2xl"
+            >
+              <div className="absolute top-0 left-0 w-full h-[1px] bg-surface-800"></div>
 
-            <ul className="flex flex-col gap-6">
-              {navItems.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.path}
-                    onClick={(e) => handleNavigation(e, item.path)}
-                    className="block text-xl font-medium text-surface-300 hover:text-brand-400 hover:translate-x-2 transition-all duration-300"
-                  >
-                    {item.label}
+              <ul className="flex flex-col gap-6">
+                {navItems.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.path}
+                      onClick={(e) => handleNavigation(e, item.path)}
+                      className="block text-xl font-medium text-surface-300 hover:text-brand-400 hover:translate-x-2 transition-all duration-300"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-12 pt-12 border-t border-surface-800">
+                <div className="text-surface-500 text-sm">
+                  <p className="mb-2">Apstronix Technologies</p>
+                  <a href="mailto:info@apstronix.com" className="text-brand-500">
+                    info@apstronix.com
                   </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-12 pt-12 border-t border-surface-800">
-              <div className="text-surface-500 text-sm">
-                <p className="mb-2">Apstronix Technologies</p>
-                <a href="mailto:info@apstronix.com" className="text-brand-500">
-                  info@apstronix.com
-                </a>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

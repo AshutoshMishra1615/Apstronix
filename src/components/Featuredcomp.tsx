@@ -231,8 +231,8 @@ const FlagEvent = () => {
         <div className="relative px-4 mb-10 lg:mb-20 z-10">
           <SwiperCarousel
             mapFunction={renderSlides}
-            desktopViewClassname="mySwiper"
-            mobileViewClassName="mySwiper2"
+            desktopViewClassname="pb-12 mySwiper "
+            mobileViewClassName="pb-8 mySwiper2 "
             onIndexChange={setCurrentIndex}
             isEventSection
           />

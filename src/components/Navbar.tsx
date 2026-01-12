@@ -198,7 +198,10 @@ export default function Navbar() {
               <div className="mt-12 pt-12 border-t border-surface-800">
                 <div className="text-surface-500 text-sm">
                   <p className="mb-2">Apstronix Technologies</p>
-                  <a href="mailto:info@apstronix.com" className="text-brand-500">
+                  <a
+                    href="mailto:info@apstronix.com"
+                    className="text-brand-500"
+                  >
                     info@apstronix.com
                   </a>
                 </div>

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import type { SwiperRef } from "swiper/react";
 
 import {
@@ -14,7 +14,6 @@ import {
 import { LeftArrowButton, RightArrowButton } from "./ArrowButton";
 
 import "swiper/css";
-import "swiper/css/pagination";
 
 interface SwiperCarouselProps {
   mapFunction: (() => React.ReactNode[]) | React.ReactNode[];
@@ -72,8 +71,12 @@ export const SwiperCarousel: React.FC<SwiperCarouselProps> = ({
         <SliderContainer>
           <Swiper
             ref={swiperRef}
-            pagination={{ clickable: true }}
-            modules={[Pagination]}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            modules={[Autoplay]}
             centeredSlides={true}
             loop={true}
             breakpoints={{
@@ -84,7 +87,9 @@ export const SwiperCarousel: React.FC<SwiperCarouselProps> = ({
               640: { slidesPerView: 2, spaceBetween: 20 },
               768: { slidesPerView: 3, spaceBetween: 30 },
             }}
-            className={isMobile ? mobileViewClassName : desktopViewClassname}
+            className={`${
+              (isMobile ? mobileViewClassName : desktopViewClassname) || ""
+            } !py-12`}
           >
             {slides.map((slide, index) => (
               <SwiperSlide key={index}>{slide}</SwiperSlide>

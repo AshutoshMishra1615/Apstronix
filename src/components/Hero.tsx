@@ -69,15 +69,14 @@ const Hero: React.FC = () => {
       ref={containerRef}
       className="relative h-screen min-h-[800px] flex flex-col items-center justify-center overflow-hidden bg-background"
     >
-      {/* Background with IoT Gradient, Grid & AI Image */}
+      {/* Background with Image */}
       <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
         <img
-          src="/Hero_Assests/background.jpg"
-          alt="Industrial Automation Background"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.15] mix-blend-luminosity"
+          src="/Hero_Assests/bg.jpg"
+          alt="Circuit Background"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-30"
         />
         <div className="absolute inset-0 hero-gradient mix-blend-multiply" />
-        <div className="hero-bg-pattern absolute inset-0 bg-grid-pattern opacity-60" />
       </div>
 
       {/* Hero Content */}

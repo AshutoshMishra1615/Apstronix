@@ -142,6 +142,21 @@ export default function ContactUs() {
 
               <div className="pt-6 border-t border-surface-800">
                 <h4 className="text-sm font-semibold text-surface-50 mb-4">
+                  Working Hours
+                </h4>
+                <p className="text-surface-300">
+                  <span className="text-surface-50 font-semibold">
+                    Monday – Friday
+                  </span>
+                  <span className="mx-2 text-surface-500">•</span>
+                  <span className="text-surface-50 font-semibold">
+                    10:00 AM – 6:00 PM IST
+                  </span>
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-surface-800">
+                <h4 className="text-sm font-semibold text-surface-50 mb-4">
                   Connect With Us
                 </h4>
                 <a

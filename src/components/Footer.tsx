@@ -107,12 +107,25 @@ function Footer() {
                   <img
                     src={`/logos/${logo.file}`}
                     alt={logo.alt}
-                    className="max-h-full max-w-full object-contain filter grayscale hover:grayscale-0 transition-all duration-300 opacity-80 hover:opacity-100"
+                    className="max-h-full max-w-full object-contain filter  transition-all duration-300 opacity-80 hover:opacity-100"
                   />
                 </div>
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Working Hours */}
+        <div className="border-t border-surface-800 pt-8 mt-12 mb-8">
+          <p className="text-center text-surface-300 text-lg">
+            <span className="text-surface-50 font-semibold">
+              Monday – Friday
+            </span>
+            <span className="mx-3 text-surface-500">•</span>
+            <span className="text-surface-50 font-semibold">
+              10:00 AM – 6:00 PM IST
+            </span>
+          </p>
         </div>
 
         <div className="border-t border-surface-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
